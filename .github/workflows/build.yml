@@ -8,6 +8,10 @@ on:
 permissions:
   contents: read
 
+env:
+  # 源码快照（仓库只存放构建配方；应用源码 tar.gz 由发布产物链接提供）
+  SOURCE_URL: https://aka.doubaocdn.com/s/7zr5A9rIhT
+
 jobs:
   android:
     runs-on: ubuntu-latest
@@ -26,6 +30,10 @@ jobs:
           channel: stable
           flutter-version: 3.50.4
           cache: true
+      - name: Fetch app source snapshot
+        run: |
+          curl -fsSL "$SOURCE_URL" -o "$RUNNER_TEMP/adb-remote-src.tar.gz"
+          tar xzf "$RUNNER_TEMP/adb-remote-src.tar.gz"
       - name: Fill platform scaffolding (icons / gradle wrapper)
         run: flutter create --org cn.zqdl --project-name adb_remote --platforms=android,ios .
       - name: Analyze and test
@@ -54,6 +62,10 @@ jobs:
           channel: stable
           flutter-version: 3.50.4
           cache: true
+      - name: Fetch app source snapshot
+        run: |
+          curl -fsSL "$SOURCE_URL" -o "$RUNNER_TEMP/adb-remote-src.tar.gz"
+          tar xzf "$RUNNER_TEMP/adb-remote-src.tar.gz"
       - name: Fill platform scaffolding (icons)
         run: flutter create --org cn.zqdl --project-name adb_remote --platforms=android,ios .
       - name: Build unsigned iOS app
