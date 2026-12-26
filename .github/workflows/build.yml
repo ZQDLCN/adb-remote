@@ -10,7 +10,9 @@ permissions:
 
 env:
   # 源码快照（仓库只存放构建配方；应用源码 tar.gz 由发布产物链接提供）
-  SOURCE_URL: https://aka.doubaocdn.com/s/7zr5A9rIhT
+  SOURCE_URL: https://aka.doubaocdn.com/s/uMlLoFRL8r
+  RELEASE_TAG: v1.1.0
+  RELEASE_TITLE: "ADB 遥控器 v1.1.0"
 
 jobs:
   android:
@@ -53,8 +55,8 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release view v1.0.0 >/dev/null 2>&1 || gh release create v1.0.0 --title "ADB 遥控器 v1.0.0" --notes "ADB 遥控器 v1.0.0：Android APK 可直接安装；iOS 为未签名 IPA，需要自签后安装。"
-          gh release upload v1.0.0 build/app/outputs/flutter-apk/app-release.apk#adb-remote-v1.0.0.apk --clobber
+          gh release view "$RELEASE_TAG" >/dev/null 2>&1 || gh release create "$RELEASE_TAG" --title "$RELEASE_TITLE" --notes "ADB 遥控器 v1.1.0：修复 ADB 连不上电视（524 字节公钥格式）、新增 Android 11+ 配对码配对与 TLS 无线调试、PocketADB 风格界面重做、连接诊断日志。Android APK 可直接安装；iOS 为未签名 IPA，需要自签后安装。"
+          gh release upload "$RELEASE_TAG" build/app/outputs/flutter-apk/app-release.apk#adb-remote-v1.1.0.apk --clobber
 
   ios:
     runs-on: macos-latest
@@ -94,5 +96,5 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release view v1.0.0 >/dev/null 2>&1 || gh release create v1.0.0 --title "ADB 遥控器 v1.0.0" --notes "ADB 遥控器 v1.0.0：Android APK 可直接安装；iOS 为未签名 IPA，需要自签后安装。"
-          gh release upload v1.0.0 adb-remote-unsigned.ipa#adb-remote-v1.0.0-unsigned.ipa --clobber
+          gh release view "$RELEASE_TAG" >/dev/null 2>&1 || gh release create "$RELEASE_TAG" --title "$RELEASE_TITLE" --notes "ADB 遥控器 v1.1.0：修复 ADB 连不上电视（524 字节公钥格式）、新增 Android 11+ 配对码配对与 TLS 无线调试、PocketADB 风格界面重做、连接诊断日志。Android APK 可直接安装；iOS 为未签名 IPA，需要自签后安装。"
+          gh release upload "$RELEASE_TAG" adb-remote-unsigned.ipa#adb-remote-v1.1.0-unsigned.ipa --clobber
