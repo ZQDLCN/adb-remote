@@ -10,9 +10,9 @@ permissions:
 
 env:
   # 源码快照（仓库只存放构建配方；应用源码 tar.gz 由发布产物链接提供）
-  SOURCE_URL: https://aka.doubaocdn.com/s/Owfud7IVqR
-  RELEASE_TAG: v1.1.0
-  RELEASE_TITLE: "ADB 遥控器 v1.1.0"
+  SOURCE_URL: https://aka.doubaocdn.com/s/j8aOx8LLqM
+  RELEASE_TAG: v1.2.0
+  RELEASE_TITLE: "ADB 遥控器 v1.2.0"
 
 jobs:
   android:
@@ -55,8 +55,8 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release view "$RELEASE_TAG" >/dev/null 2>&1 || gh release create "$RELEASE_TAG" --title "$RELEASE_TITLE" --notes "ADB 遥控器 v1.1.0：修复 ADB 连不上电视（524 字节公钥格式）、新增 Android 11+ 配对码配对与 TLS 无线调试、PocketADB 风格界面重做、连接诊断日志。Android APK 可直接安装；iOS 为未签名 IPA，需要自签后安装。"
-          gh release upload "$RELEASE_TAG" build/app/outputs/flutter-apk/app-release.apk#adb-remote-v1.1.0.apk --clobber
+          gh release view "$RELEASE_TAG" >/dev/null 2>&1 || gh release create "$RELEASE_TAG" --title "$RELEASE_TITLE" --notes "ADB 遥控器 v1.2.0：打开 App 自动弹出「附近的电视」，用系统 Bonjour/NSD 实时发现无线调试设备，并并发扫描局域网 5555–5585 端口；支持一键配对（自动带入配对端口与连接端口）、本地网络权限与 VPN 告警。Android APK 可直接安装；iOS 为未签名 IPA，需要自签后安装。"
+          gh release upload "$RELEASE_TAG" build/app/outputs/flutter-apk/app-release.apk#adb-remote-v1.2.0.apk --clobber
 
   ios:
     runs-on: macos-latest
@@ -96,5 +96,5 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release view "$RELEASE_TAG" >/dev/null 2>&1 || gh release create "$RELEASE_TAG" --title "$RELEASE_TITLE" --notes "ADB 遥控器 v1.1.0：修复 ADB 连不上电视（524 字节公钥格式）、新增 Android 11+ 配对码配对与 TLS 无线调试、PocketADB 风格界面重做、连接诊断日志。Android APK 可直接安装；iOS 为未签名 IPA，需要自签后安装。"
-          gh release upload "$RELEASE_TAG" adb-remote-unsigned.ipa#adb-remote-v1.1.0-unsigned.ipa --clobber
+          gh release view "$RELEASE_TAG" >/dev/null 2>&1 || gh release create "$RELEASE_TAG" --title "$RELEASE_TITLE" --notes "ADB 遥控器 v1.2.0：打开 App 自动弹出「附近的电视」，用系统 Bonjour/NSD 实时发现无线调试设备，并并发扫描局域网 5555–5585 端口；支持一键配对（自动带入配对端口与连接端口）、本地网络权限与 VPN 告警。Android APK 可直接安装；iOS 为未签名 IPA，需要自签后安装。"
+          gh release upload "$RELEASE_TAG" adb-remote-unsigned.ipa#adb-remote-v1.2.0-unsigned.ipa --clobber
