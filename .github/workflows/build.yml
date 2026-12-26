@@ -10,9 +10,9 @@ permissions:
 
 env:
   # 源码快照（仓库只存放构建配方；应用源码 tar.gz 由发布产物链接提供）
-  SOURCE_URL: https://aka.doubaocdn.com/s/tXU7odcUNy
-  RELEASE_TAG: v1.2.0
-  RELEASE_TITLE: "ADB 遥控器 v1.2.0"
+  SOURCE_URL: https://aka.doubaocdn.com/s/7ScZy6LDVP
+  RELEASE_TAG: v1.3.0
+  RELEASE_TITLE: "ADB 遥控器 v1.3.0"
 
 jobs:
   android:
@@ -66,8 +66,8 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release view "$RELEASE_TAG" >/dev/null 2>&1 || gh release create "$RELEASE_TAG" --title "$RELEASE_TITLE" --notes "ADB 遥控器 v1.2.0：打开 App 自动弹出「附近的电视」，用系统 Bonjour/NSD 实时发现无线调试设备，并并发扫描局域网 5555–5585 端口；支持一键配对（自动带入配对端口与连接端口）、本地网络权限与 VPN 告警。Android APK 可直接安装；iOS 为未签名 IPA，需要自签后安装。"
-          gh release upload "$RELEASE_TAG" build/app/outputs/flutter-apk/app-release.apk#adb-remote-v1.2.0.apk --clobber
+          gh release view "$RELEASE_TAG" >/dev/null 2>&1 || gh release create "$RELEASE_TAG" --title "$RELEASE_TITLE" --notes "ADB 遥控器 v1.3.0：Orbit UI v3「星环配色 × iOS 支付宝式布局」全面重做，内置 72 枚 Orbit Icons 自研图标，新增晨雾浅色 / 星夜深色 / 跟随系统三种外观（可切换并持久化）、4 Tab（遥控/设备/附近/我的）、重新设计的添加设备/文件/应用/屏幕/设备信息/工具子页与震动反馈开关。Android APK 可直接安装；iOS 为未签名 IPA，需要自签后安装。"
+          gh release upload "$RELEASE_TAG" build/app/outputs/flutter-apk/app-release.apk#adb-remote-v1.3.0.apk --clobber
 
   ios:
     runs-on: macos-15-intel
@@ -107,7 +107,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release view "$RELEASE_TAG" >/dev/null 2>&1 || gh release create "$RELEASE_TAG" --title "$RELEASE_TITLE" --notes "ADB 遥控器 v1.2.0 构建日志"
+          gh release view "$RELEASE_TAG" >/dev/null 2>&1 || gh release create "$RELEASE_TAG" --title "$RELEASE_TITLE" --notes "ADB 遥控器 v1.3.0 构建日志"
           gh release upload "$RELEASE_TAG" "$RUNNER_TEMP/ios_build.log" --clobber
       - name: Package unsigned IPA
         run: |
@@ -127,5 +127,5 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release view "$RELEASE_TAG" >/dev/null 2>&1 || gh release create "$RELEASE_TAG" --title "$RELEASE_TITLE" --notes "ADB 遥控器 v1.2.0：打开 App 自动弹出「附近的电视」，用系统 Bonjour/NSD 实时发现无线调试设备，并并发扫描局域网 5555–5585 端口；支持一键配对（自动带入配对端口与连接端口）、本地网络权限与 VPN 告警。Android APK 可直接安装；iOS 为未签名 IPA，需要自签后安装。"
-          gh release upload "$RELEASE_TAG" adb-remote-unsigned.ipa#adb-remote-v1.2.0-unsigned.ipa --clobber
+          gh release view "$RELEASE_TAG" >/dev/null 2>&1 || gh release create "$RELEASE_TAG" --title "$RELEASE_TITLE" --notes "ADB 遥控器 v1.3.0：Orbit UI v3「星环配色 × iOS 支付宝式布局」全面重做，内置 72 枚 Orbit Icons 自研图标，新增晨雾浅色 / 星夜深色 / 跟随系统三种外观（可切换并持久化）、4 Tab（遥控/设备/附近/我的）、重新设计的添加设备/文件/应用/屏幕/设备信息/工具子页与震动反馈开关。Android APK 可直接安装；iOS 为未签名 IPA，需要自签后安装。"
+          gh release upload "$RELEASE_TAG" adb-remote-unsigned.ipa#adb-remote-v1.3.0-unsigned.ipa --clobber
