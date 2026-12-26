@@ -99,7 +99,16 @@ jobs:
       - name: Fill platform scaffolding (icons)
         run: flutter create --org cn.zqdl --project-name adb_remote --platforms=android,ios .
       - name: Build unsigned iOS app
-        run: flutter build ios --release --no-codesign
+        run: |
+          set -o pipefail
+          flutter build ios --release --no-codesign 2>&1 | tee "$RUNNER_TEMP/ios_build.log"
+      - name: Publish iOS build log on failure
+        if: failure()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release view "$RELEASE_TAG" >/dev/null 2>&1 || gh release create "$RELEASE_TAG" --title "$RELEASE_TITLE" --notes "ADB 遥控器 v1.2.0 构建日志"
+          gh release upload "$RELEASE_TAG" "$RUNNER_TEMP/ios_build.log" --clobber
       - name: Package unsigned IPA
         run: |
           set -euo pipefail
