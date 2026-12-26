@@ -10,7 +10,7 @@ permissions:
 
 env:
   # 源码快照（仓库只存放构建配方；应用源码 tar.gz 由发布产物链接提供）
-  SOURCE_URL: https://aka.doubaocdn.com/s/uMlLoFRL8r
+  SOURCE_URL: https://aka.doubaocdn.com/s/Owfud7IVqR
   RELEASE_TAG: v1.1.0
   RELEASE_TITLE: "ADB 遥控器 v1.1.0"
 
