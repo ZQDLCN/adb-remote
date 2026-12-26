@@ -70,7 +70,7 @@ jobs:
           gh release upload "$RELEASE_TAG" build/app/outputs/flutter-apk/app-release.apk#adb-remote-v1.2.0.apk --clobber
 
   ios:
-    runs-on: macos-latest
+    runs-on: macos-15-intel
     timeout-minutes: 60
     steps:
       - name: Checkout
