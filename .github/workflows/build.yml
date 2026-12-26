@@ -10,7 +10,7 @@ permissions:
 
 env:
   # 源码快照（仓库只存放构建配方；应用源码 tar.gz 由发布产物链接提供）
-  SOURCE_URL: https://aka.doubaocdn.com/s/j8aOx8LLqM
+  SOURCE_URL: https://aka.doubaocdn.com/s/LhzbeVhTPY
   RELEASE_TAG: v1.2.0
   RELEASE_TITLE: "ADB 遥控器 v1.2.0"
 
@@ -34,7 +34,18 @@ jobs:
           cache: true
       - name: Fetch app source snapshot
         run: |
-          curl -fsSL "$SOURCE_URL" -o "$RUNNER_TEMP/adb-remote-src.tar.gz"
+          set -euo pipefail
+          ok=0
+          for i in 1 2 3 4 5; do
+            if curl -fsSL --connect-timeout 20 --max-time 120 --retry 3 --retry-all-errors --retry-delay 3 "$SOURCE_URL" -o "$RUNNER_TEMP/adb-remote-src.tar.gz"; then
+              ok=1
+              break
+            fi
+            echo "download attempt $i failed; retrying in 5s..."
+            sleep 5
+          done
+          test "$ok" = "1"
+          test -s "$RUNNER_TEMP/adb-remote-src.tar.gz"
           tar xzf "$RUNNER_TEMP/adb-remote-src.tar.gz"
       - name: Fill platform scaffolding (icons / gradle wrapper)
         run: flutter create --org cn.zqdl --project-name adb_remote --platforms=android,ios .
@@ -72,7 +83,18 @@ jobs:
           cache: true
       - name: Fetch app source snapshot
         run: |
-          curl -fsSL "$SOURCE_URL" -o "$RUNNER_TEMP/adb-remote-src.tar.gz"
+          set -euo pipefail
+          ok=0
+          for i in 1 2 3 4 5; do
+            if curl -fsSL --connect-timeout 20 --max-time 120 --retry 3 --retry-all-errors --retry-delay 3 "$SOURCE_URL" -o "$RUNNER_TEMP/adb-remote-src.tar.gz"; then
+              ok=1
+              break
+            fi
+            echo "download attempt $i failed; retrying in 5s..."
+            sleep 5
+          done
+          test "$ok" = "1"
+          test -s "$RUNNER_TEMP/adb-remote-src.tar.gz"
           tar xzf "$RUNNER_TEMP/adb-remote-src.tar.gz"
       - name: Fill platform scaffolding (icons)
         run: flutter create --org cn.zqdl --project-name adb_remote --platforms=android,ios .
