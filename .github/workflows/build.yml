@@ -10,9 +10,9 @@ permissions:
 
 env:
   # 源码快照（仓库只存放构建配方；应用源码 tar.gz 由发布产物链接提供）
-  SOURCE_URL: https://aka.doubaocdn.com/s/SEY7PCeip3
-  RELEASE_TAG: v1.5.0
-  RELEASE_TITLE: "ADB 遥控器 v1.5.0"
+  SOURCE_URL: https://aka.doubaocdn.com/s/TOgzywX6V1
+  RELEASE_TAG: v1.6.0-preview1
+  RELEASE_TITLE: "ADB 遥控器 v1.6.0-preview1"
 
 jobs:
   android:
@@ -66,8 +66,8 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release view "$RELEASE_TAG" >/dev/null 2>&1 || gh release create "$RELEASE_TAG" --title "$RELEASE_TITLE" --notes "ADB 遥控器 v1.5.0：v1.4 按 Apple SwiftUI / HIG 规则重写前端视觉（晨雾浅色 / 星夜深色 / 跟随系统，Large Title、inset grouped 卡片、44pt 热区）；v1.5 重构 Orbit Icons v2.0（72 枚 24×24 / 2.0px 圆角描边线性图标：Lucide Icons 1.96.0 ISC 底稿 68 枚 + 4 枚自绘），新增图标完整性单测。Android APK 可直接安装；iOS 为未签名 IPA，需要自签后安装。"
-          gh release upload "$RELEASE_TAG" build/app/outputs/flutter-apk/app-release.apk#adb-remote-v1.5.0.apk --clobber
+          gh release view "$RELEASE_TAG" >/dev/null 2>&1 || gh release create "$RELEASE_TAG" --title "$RELEASE_TITLE" --notes "ADB 遥控器 v1.6.0 预览版 preview1：「我的」页改为设备优先控制台（深色当前设备卡 + 三格数据 + 工具宫格），无线配对弹层改为 6 格验证码并新增本机密钥安全说明；其余页面沿用 v1.5 Orbit 设计。本包为分批预览，未做正式 validated 与真机已连接回归。Android APK 可直接安装；iOS 为未签名 IPA，需要自签后安装。"
+          gh release upload "$RELEASE_TAG" build/app/outputs/flutter-apk/app-release.apk#adb-remote-v1.6.0-preview1.apk --clobber
 
   ios:
     runs-on: macos-15-intel
@@ -107,7 +107,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release view "$RELEASE_TAG" >/dev/null 2>&1 || gh release create "$RELEASE_TAG" --title "$RELEASE_TITLE" --notes "ADB 遥控器 v1.5.0 构建日志"
+          gh release view "$RELEASE_TAG" >/dev/null 2>&1 || gh release create "$RELEASE_TAG" --title "$RELEASE_TITLE" --notes "ADB 遥控器 v1.6.0-preview1 iOS build log"
           gh release upload "$RELEASE_TAG" "$RUNNER_TEMP/ios_build.log" --clobber
       - name: Package unsigned IPA
         run: |
@@ -127,5 +127,5 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release view "$RELEASE_TAG" >/dev/null 2>&1 || gh release create "$RELEASE_TAG" --title "$RELEASE_TITLE" --notes "ADB 遥控器 v1.5.0：v1.4 按 Apple SwiftUI / HIG 规则重写前端视觉（晨雾浅色 / 星夜深色 / 跟随系统，Large Title、inset grouped 卡片、44pt 热区）；v1.5 重构 Orbit Icons v2.0（72 枚 24×24 / 2.0px 圆角描边线性图标：Lucide Icons 1.96.0 ISC 底稿 68 枚 + 4 枚自绘），新增图标完整性单测。Android APK 可直接安装；iOS 为未签名 IPA，需要自签后安装。"
-          gh release upload "$RELEASE_TAG" adb-remote-unsigned.ipa#adb-remote-v1.5.0-unsigned.ipa --clobber
+          gh release view "$RELEASE_TAG" >/dev/null 2>&1 || gh release create "$RELEASE_TAG" --title "$RELEASE_TITLE" --notes "ADB 遥控器 v1.6.0 预览版 preview1：「我的」页改为设备优先控制台（深色当前设备卡 + 三格数据 + 工具宫格），无线配对弹层改为 6 格验证码并新增本机密钥安全说明；其余页面沿用 v1.5 Orbit 设计。本包为分批预览，未做正式 validated 与真机已连接回归。iOS 为未签名 IPA，需要自签后安装。"
+          gh release upload "$RELEASE_TAG" adb-remote-unsigned.ipa#adb-remote-v1.6.0-preview1-unsigned.ipa --clobber
